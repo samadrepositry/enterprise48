@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://samadrepositry.github.io/enterprise48/sitemap.xml
