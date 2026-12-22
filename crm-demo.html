@@ -1,15 +1,507 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CRM and Calling Agent Demo | Enterprise48</title><meta name="description" content="Demo CRM with lead list, follow-up status and AI calling agent script for small businesses.">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM and Calling Agent Demo | Enterprise48</title>
+<meta name="description" content="Try a sample CRM with a calling agent: every lead in one list, follow-up dates, status pipeline and a ready call script for your team. Sample demo with sample data by Enterprise48.">
 <link rel="canonical" href="https://samadrepositry.github.io/enterprise48/crm-demo.html">
-<style>body{margin:0;font-family:Arial,sans-serif;background:#061a4d;color:#fff}header{background:linear-gradient(120deg,#0046c8,#d40000);padding:36px 20px;text-align:center}header h1{font-size:40px;margin:8px 0}.tag{background:#ffd200;color:#000;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold}main{max-width:900px;margin:auto;padding:24px}.card{background:#fff;color:#111;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 8px 24px rgba(0,0,0,.35)}table{width:100%;border-collapse:collapse}th{background:#0046c8;color:#fff;padding:12px;text-align:left}td{padding:12px;border-bottom:1px solid #ddd}.btn{display:inline-block;background:#25d366;color:#fff;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px}a{color:#ffd200}</style></head>
-<body><header><span class="tag">ENTERPRISE48 DEMO</span><h1>CRM + AI Calling Agent</h1><p>Every WhatsApp, website and call lead in one list.</p></header>
-<main><p><a href="./">← Enterprise48 Home</a></p>
-<div class="card"><h2>Leads and Follow-ups</h2><p>Demo data only.</p>
-<table><tr><th>Name</th><th>Business</th><th>Need</th><th>Status</th></tr>
-<tr><td>Ahmed</td><td>Clinic</td><td>WhatsApp booking</td><td>Demo sent</td></tr>
-<tr><td>Sara</td><td>Real estate</td><td>Lead replies</td><td>Call booked</td></tr>
-<tr><td>John</td><td>Shop, USA</td><td>SEO audit</td><td>Follow up tomorrow</td></tr></table></div>
-<div class="card"><h2>AI Calling Agent Script</h2>
-<p>"Hello, this is the assistant from Enterprise48. You asked about a WhatsApp agent for your business. Is now a good time for 2 minutes? I can book a free demo call with Abdul Samad."</p>
-<p><a class="btn" href="https://wa.me/923005236111?text=I%20want%20a%20CRM%20and%20calling%20agent%20demo">Get this for my business</a></p></div>
-</main></body></html>
+<meta name="theme-color" content="#061a4d">
+<style>
+  :root{
+    --navy:#061a4d; --navy2:#0a2566; --panel:#0b2a6e; --panel2:#0e3385;
+    --blue:#0046c8; --blue2:#2f7bff; --yellow:#ffd200; --red:#d40000;
+    --text:#f4f7ff; --muted:#b9c8ee; --line:rgba(255,255,255,.14);
+    --green:#2fd47c; --amber:#ffb020; --grey:#93a5cf;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#04123a 0%,var(--navy) 320px,#051743 100%);
+    color:var(--text); line-height:1.55; min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 64px}
+  a{color:var(--yellow)}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(4,18,58,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-in{max-width:1060px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .logo{font-size:22px;font-weight:800;letter-spacing:.02em;color:#fff;text-decoration:none}
+  .logo span{color:var(--yellow)}
+  .logo i{font-style:normal;color:#ff4d4d}
+  .back{
+    color:#fff;text-decoration:none;font-weight:700;font-size:15px;
+    border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;
+    display:inline-flex;align-items:center;background:rgba(255,255,255,.05);
+  }
+  .back:hover{border-color:var(--yellow);color:var(--yellow)}
+
+  /* Hero */
+  .hero{padding:44px 0 8px;text-align:left}
+  .tag{
+    display:inline-block;background:var(--yellow);color:#111;font-weight:800;
+    font-size:13px;letter-spacing:.06em;padding:7px 14px;border-radius:999px;
+  }
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.12;margin:16px 0 12px;font-weight:800}
+  h1 .hl{color:var(--yellow)}
+  .sub{font-size:18px;color:var(--muted);max-width:720px}
+  .sub b{color:#fff}
+
+  /* Counters */
+  .counters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 6px}
+  .counter{
+    background:linear-gradient(165deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-top:5px solid var(--blue2);
+    border-radius:var(--radius);padding:18px 16px;text-align:center;
+  }
+  .counter:nth-child(2){border-top-color:var(--yellow)}
+  .counter:nth-child(3){border-top-color:var(--green)}
+  .counter .num{font-size:36px;font-weight:800;line-height:1}
+  .counter .lbl{margin-top:7px;font-size:14px;color:var(--muted);font-weight:600}
+
+  /* Filters */
+  .filters{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 16px}
+  .fbtn{
+    border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;
+    border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;min-height:46px;
+  }
+  .fbtn[aria-pressed="true"]{background:var(--yellow);color:#111;border-color:var(--yellow)}
+
+  /* Layout */
+  .grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+  @media(min-width:900px){.grid{grid-template-columns:1.15fr .85fr}}
+
+  /* Lead cards */
+  .lead{
+    width:100%;text-align:left;display:block;color:var(--text);
+    background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:17px 18px;margin-bottom:13px;min-height:44px;
+  }
+  .lead:hover{border-color:rgba(255,210,0,.55)}
+  .lead.selected{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,210,0,.35)}
+  .lead-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .lead-name{font-size:18px;font-weight:800}
+  .lead-biz{color:var(--muted);font-size:14.5px;margin-top:1px}
+  .lead-need{margin-top:9px;font-size:15.5px}
+  .lead-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:11px;font-size:14px;color:var(--muted)}
+  .due{color:var(--yellow);font-weight:800}
+  .overdue{color:#ff7a7a;font-weight:800}
+  .pill{
+    flex:none;font-size:12.5px;font-weight:800;letter-spacing:.04em;
+    padding:6px 12px;border-radius:999px;text-transform:uppercase;
+  }
+  .pill.New{background:var(--blue);color:#fff}
+  .pill.Contacted{background:var(--amber);color:#231600}
+  .pill.Booked{background:var(--green);color:#04240f}
+  .pill.Lost{background:rgba(255,255,255,.14);color:var(--grey)}
+  .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted)}
+
+  /* Panels */
+  .panel{
+    background:linear-gradient(165deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:20px;
+  }
+  .panel h2{font-size:21px;margin-bottom:6px}
+  .panel .hint{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+  .detail-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .detail-row:last-of-type{border-bottom:none}
+  .detail-row .k{color:var(--muted);flex:none}
+  .detail-row .v{text-align:right;font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn{
+    border:none;border-radius:999px;padding:13px 20px;font-size:15px;font-weight:800;min-height:48px;
+    background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn:hover{background:var(--blue2)}
+  .btn.yellow{background:var(--yellow);color:#111}
+  .btn.green{background:var(--green);color:#04240f}
+  .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
+  .btn.danger{background:transparent;color:#ff9a9a;border:1px solid rgba(212,0,0,.65)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  .script{
+    background:rgba(0,0,0,.28);border:1px solid var(--line);border-left:5px solid var(--yellow);
+    border-radius:12px;padding:16px 18px;font-size:15.5px;margin-top:6px;
+  }
+  .script p{margin-bottom:10px}
+  .script p:last-child{margin-bottom:0}
+  .log{margin-top:16px}
+  .log h3{font-size:16px;margin-bottom:9px}
+  .log-item{
+    font-size:14.5px;color:var(--muted);padding:10px 13px;margin-bottom:8px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;
+  }
+  .log-item b{color:#fff}
+  .log-empty{color:var(--muted);font-size:14.5px}
+
+  /* Form */
+  form label{display:block;font-size:14.5px;font-weight:700;margin:14px 0 6px}
+  form label:first-of-type{margin-top:0}
+  form input{
+    width:100%;padding:14px 15px;font-size:16px;color:#fff;
+    background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;min-height:50px;
+  }
+  form input::placeholder{color:#7e93c4}
+  form .btn{width:100%;margin-top:18px}
+  .form-note{font-size:13.5px;color:var(--muted);margin-top:11px;text-align:center}
+
+  /* CTA */
+  .cta{
+    margin-top:34px;text-align:center;
+    background:linear-gradient(165deg,#0d2f7d,#081f57);
+    border:1px solid rgba(255,210,0,.4);border-radius:20px;padding:36px 22px;
+  }
+  .cta h2{font-size:clamp(24px,4.5vw,32px);line-height:1.25}
+  .cta p{color:var(--muted);margin:12px auto 24px;max-width:560px;font-size:16.5px}
+  .cta-btns{display:flex;flex-wrap:wrap;gap:13px;justify-content:center}
+  .btn.wa{background:#25d366;color:#052e1b;font-size:16.5px;padding:15px 26px}
+  .btn.mail{background:var(--yellow);color:#111;font-size:16.5px;padding:15px 26px}
+  footer{margin-top:34px;text-align:center;color:var(--grey);font-size:14px}
+  footer a{color:var(--muted)}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);
+    background:var(--yellow);color:#111;font-weight:800;font-size:15px;
+    padding:13px 22px;border-radius:999px;z-index:50;opacity:0;transition:.3s;max-width:92vw;text-align:center;
+    box-shadow:0 14px 34px rgba(0,0,0,.45);
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  @media(max-width:560px){
+    .counters{gap:9px}
+    .counter{padding:14px 8px}
+    .counter .num{font-size:29px}
+    .counter .lbl{font-size:12.5px}
+    .panel{padding:19px 16px}
+    .actions .btn{flex:1 1 44%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <a class="logo" href="https://samadrepositry.github.io/enterprise48/">Enterprise<span>48</span></a>
+    <a class="back" href="https://samadrepositry.github.io/enterprise48/">&larr; Back to home</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">SAMPLE DEMO &mdash; SAMPLE DATA</span>
+    <h1>CRM + <span class="hl">Calling Agent</span> Demo</h1>
+    <p class="sub">Every lead in one list, with follow-up dates and a call script ready for your team.
+    Tap a lead, move it through the pipeline, log a call &mdash; <b>try it yourself below.</b>
+    This is a sample demo with sample data. Nothing you type here is saved or sent anywhere.</p>
+  </section>
+
+  <section class="counters" aria-label="Lead counters">
+    <div class="counter"><div class="num" id="cTotal">0</div><div class="lbl">Total leads</div></div>
+    <div class="counter"><div class="num" id="cDue">0</div><div class="lbl">Follow-ups due today</div></div>
+    <div class="counter"><div class="num" id="cBooked">0</div><div class="lbl">Booked</div></div>
+  </section>
+
+  <nav class="filters" aria-label="Filter leads by status" id="filters">
+    <button class="fbtn" type="button" data-filter="All" aria-pressed="true">All</button>
+    <button class="fbtn" type="button" data-filter="New" aria-pressed="false">New</button>
+    <button class="fbtn" type="button" data-filter="Contacted" aria-pressed="false">Contacted</button>
+    <button class="fbtn" type="button" data-filter="Booked" aria-pressed="false">Booked</button>
+    <button class="fbtn" type="button" data-filter="Lost" aria-pressed="false">Lost</button>
+  </nav>
+
+  <div class="grid">
+    <section aria-label="Leads list">
+      <div id="leadList"></div>
+    </section>
+
+    <div>
+      <section class="panel" aria-label="Lead details">
+        <h2 id="dTitle">Lead details</h2>
+        <p class="hint">Tap any lead on the left to see it here, then move it forward.</p>
+        <div id="detailBody"></div>
+        <div class="actions" id="detailActions"></div>
+      </section>
+
+      <section class="panel" aria-label="Calling agent">
+        <h2>Calling agent</h2>
+        <p class="hint">A short, polite script written for the selected lead. In the real system the agent can place the call, or your team reads it in one tap.</p>
+        <div class="script" id="scriptBox"></div>
+        <div class="actions">
+          <button class="btn yellow" type="button" id="logCallBtn">Log call</button>
+        </div>
+        <div class="log">
+          <h3>Call log</h3>
+          <div id="callLog"><p class="log-empty">No calls logged yet in this demo session.</p></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Add a lead">
+        <h2>Add a lead</h2>
+        <p class="hint">See how a new enquiry lands in the list, ready for follow-up today.</p>
+        <form id="addForm">
+          <label for="fName">Name</label>
+          <input id="fName" type="text" placeholder="e.g. Alex Morgan" autocomplete="off" required>
+          <label for="fBiz">Business</label>
+          <input id="fBiz" type="text" placeholder="e.g. Sample Bakery" autocomplete="off" required>
+          <label for="fNeed">What do they need?</label>
+          <input id="fNeed" type="text" placeholder="e.g. Website with online booking" autocomplete="off" required>
+          <button class="btn" type="submit">Add lead</button>
+          <p class="form-note">Demo only &mdash; the lead appears in this page and resets on reload.</p>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <section class="cta">
+    <h2>Want your leads organised like this? Start with a small task.</h2>
+    <p>The real version is built for your business: your leads, your follow-up rules, your call script.
+    No fake reviews, no invented prices &mdash; we agree the scope in writing first.</p>
+    <div class="cta-btns">
+      <a class="btn wa" href="https://wa.me/923005236111" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn mail" href="mailto:contactasrind@gmail.com">Email Enterprise48</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Enterprise48 &mdash; sample demo with sample data. Names, businesses and numbers above are examples only.</p>
+    <p style="margin-top:8px"><a href="https://samadrepositry.github.io/enterprise48/">Back to home</a></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  function dayOffset(n){
+    var d = new Date();
+    d.setHours(0,0,0,0);
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+  function fmtDate(d){
+    return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+  }
+  function isToday(d){ return d.getTime() === dayOffset(0).getTime(); }
+  function isOverdue(d){ return d.getTime() < dayOffset(0).getTime(); }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  var leads = [
+    {id:1,name:"Sarah Miller",biz:"Sample Dental Clinic",type:"Clinic",
+     need:"AI receptionist for missed calls",phone:"+1 555-0101",status:"New",follow:dayOffset(0)},
+    {id:2,name:"James Carter",biz:"Carter's Sample Salon",type:"Salon",
+     need:"WhatsApp booking agent",phone:"+1 555-0102",status:"New",follow:dayOffset(0)},
+    {id:3,name:"Priya Shah",biz:"Sample Restaurant Group",type:"Restaurant",
+     need:"Online ordering page",phone:"+1 555-0103",status:"Contacted",follow:dayOffset(1)},
+    {id:4,name:"Tom Becker",biz:"Becker Sample Realty",type:"Real estate",
+     need:"Lead follow-up automation",phone:"+1 555-0104",status:"Contacted",follow:dayOffset(-1)},
+    {id:5,name:"Emma Wilson",biz:"Sample Physiotherapy",type:"Clinic",
+     need:"Appointment reminders",phone:"+1 555-0105",status:"Booked",follow:dayOffset(3)},
+    {id:6,name:"Lucas Meyer",biz:"Meyer Sample Auto Repair",type:"Auto repair",
+     need:"Website with booking form",phone:"+1 555-0106",status:"New",follow:dayOffset(1)},
+    {id:7,name:"Aisha Khan",biz:"Sample Tutoring Academy",type:"Academy",
+     need:"LMS for students",phone:"+1 555-0107",status:"Lost",follow:dayOffset(5)}
+  ];
+  var nextId = 8;
+  var filter = "All";
+  var selectedId = 1;
+  var callLog = [];
+
+  var leadList = document.getElementById("leadList");
+  var detailBody = document.getElementById("detailBody");
+  var detailActions = document.getElementById("detailActions");
+  var scriptBox = document.getElementById("scriptBox");
+  var callLogEl = document.getElementById("callLog");
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function selected(){
+    for(var i=0;i<leads.length;i++){ if(leads[i].id===selectedId) return leads[i]; }
+    return leads[0];
+  }
+  function firstName(name){ return name.split(" ")[0]; }
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+  }
+
+  function followLabel(lead){
+    if(lead.status==="Booked" || lead.status==="Lost"){
+      return "Follow-up: " + fmtDate(lead.follow);
+    }
+    if(isOverdue(lead.follow)){
+      return '<span class="overdue">Follow-up overdue &mdash; was ' + fmtDate(lead.follow) + "</span>";
+    }
+    if(isToday(lead.follow)){
+      return '<span class="due">Follow-up due today</span>';
+    }
+    return "Follow-up: " + fmtDate(lead.follow);
+  }
+
+  function renderCounters(){
+    var due = 0, booked = 0;
+    leads.forEach(function(l){
+      if(l.status==="Booked") booked++;
+      if((l.status==="New"||l.status==="Contacted") && (isToday(l.follow)||isOverdue(l.follow))) due++;
+    });
+    document.getElementById("cTotal").textContent = leads.length;
+    document.getElementById("cDue").textContent = due;
+    document.getElementById("cBooked").textContent = booked;
+  }
+
+  function renderList(){
+    var visible = leads.filter(function(l){ return filter==="All" || l.status===filter; });
+    if(!visible.length){
+      leadList.innerHTML = '<div class="empty">No leads with status &ldquo;' + esc(filter) + '&rdquo; right now.<br>Add one with the form, or pick another filter.</div>';
+      return;
+    }
+    leadList.innerHTML = visible.map(function(l){
+      return '<button type="button" class="lead' + (l.id===selectedId?" selected":"") + '" data-id="' + l.id + '" aria-pressed="' + (l.id===selectedId) + '">' +
+        '<span class="lead-top"><span>' +
+          '<span class="lead-name">' + esc(l.name) + '</span>' +
+          '<span class="lead-biz" style="display:block">' + esc(l.biz) + " &middot; " + esc(l.type) + "</span>" +
+        '</span><span class="pill ' + l.status + '">' + l.status + "</span></span>" +
+        '<span class="lead-need" style="display:block">' + esc(l.need) + "</span>" +
+        '<span class="lead-meta"><span>' + esc(l.phone) + "</span><span>" + followLabel(l) + "</span></span>" +
+      "</button>";
+    }).join("");
+    Array.prototype.forEach.call(leadList.querySelectorAll(".lead"),function(btn){
+      btn.addEventListener("click",function(){
+        selectedId = parseInt(btn.getAttribute("data-id"),10);
+        renderAll();
+      });
+    });
+  }
+
+  function renderDetail(){
+    var l = selected();
+    document.getElementById("dTitle").textContent = l.name;
+    detailBody.innerHTML =
+      row("Business", esc(l.biz)) +
+      row("Business type", esc(l.type)) +
+      row("Needs", esc(l.need)) +
+      row("Phone (sample)", esc(l.phone)) +
+      row("Status", '<span class="pill ' + l.status + '">' + l.status + "</span>") +
+      row("Follow-up", followLabel(l));
+    function row(k,v){
+      return '<div class="detail-row"><span class="k">' + k + '</span><span class="v">' + v + "</span></div>";
+    }
+    var btns = "";
+    if(l.status==="New"){
+      btns += '<button class="btn" type="button" data-act="Contacted">Mark contacted</button>';
+    }
+    if(l.status==="New" || l.status==="Contacted"){
+      btns += '<button class="btn green" type="button" data-act="Booked">Mark booked</button>';
+      btns += '<button class="btn danger" type="button" data-act="Lost">Mark lost</button>';
+    }
+    if(l.status==="Booked" || l.status==="Lost"){
+      btns += '<button class="btn ghost" type="button" data-act="New">Reopen as new</button>';
+    }
+    detailActions.innerHTML = btns;
+    Array.prototype.forEach.call(detailActions.querySelectorAll("[data-act]"),function(btn){
+      btn.addEventListener("click",function(){
+        l.status = btn.getAttribute("data-act");
+        if(l.status==="Booked"){ l.follow = dayOffset(3); }
+        showToast(l.name + " is now " + l.status + ".");
+        renderAll();
+      });
+    });
+  }
+
+  function renderScript(){
+    var l = selected();
+    scriptBox.innerHTML =
+      "<p>&ldquo;Hello " + esc(firstName(l.name)) + ", this is Enterprise48 calling about <b>" + esc(l.biz) + "</b>. Is now an okay time for two minutes?&rdquo;</p>" +
+      "<p>&ldquo;You asked about <b>" + esc(l.need.toLowerCase()) + "</b>. We build exactly that for small businesses, and we start with one small task so you can judge the work first.&rdquo;</p>" +
+      "<p>&ldquo;Would a short call this week suit you? I can also send a live demo you can try on your phone before we talk.&rdquo;</p>" +
+      "<p>&ldquo;Thank you, " + esc(firstName(l.name)) + ". I will confirm everything in writing &mdash; no pressure and no surprises.&rdquo;</p>";
+  }
+
+  function renderLog(){
+    if(!callLog.length){
+      callLogEl.innerHTML = '<p class="log-empty">No calls logged yet in this demo session.</p>';
+      return;
+    }
+    callLogEl.innerHTML = callLog.map(function(e){
+      return '<div class="log-item"><b>' + esc(e.name) + "</b> &middot; " + esc(e.biz) +
+        "<br>Called " + esc(e.when) + " &middot; next follow-up " + esc(e.next) + "</div>";
+    }).join("");
+  }
+
+  function renderAll(){
+    renderCounters();
+    renderList();
+    renderDetail();
+    renderScript();
+    renderLog();
+  }
+
+  document.getElementById("filters").addEventListener("click",function(e){
+    var btn = e.target.closest(".fbtn");
+    if(!btn) return;
+    filter = btn.getAttribute("data-filter");
+    Array.prototype.forEach.call(this.querySelectorAll(".fbtn"),function(b){
+      b.setAttribute("aria-pressed", b===btn ? "true" : "false");
+    });
+    renderList();
+  });
+
+  document.getElementById("logCallBtn").addEventListener("click",function(){
+    var l = selected();
+    var now = new Date();
+    l.follow = dayOffset(2);
+    if(l.status==="New"){ l.status = "Contacted"; }
+    callLog.unshift({
+      name:l.name, biz:l.biz,
+      when: now.toLocaleDateString("en-GB",{day:"numeric",month:"short"}) + ", " +
+            now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}),
+      next: fmtDate(l.follow)
+    });
+    showToast("Call logged for " + l.name + ". Follow-up in 2 days.");
+    renderAll();
+  });
+
+  document.getElementById("addForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var biz  = document.getElementById("fBiz").value.trim();
+    var need = document.getElementById("fNeed").value.trim();
+    if(!name || !biz || !need) return;
+    var lead = {
+      id: nextId++, name:name, biz:biz, type:"Small business",
+      need:need, phone:"+1 555-01" + String(10 + nextId).slice(-2),
+      status:"New", follow:dayOffset(0)
+    };
+    leads.unshift(lead);
+    selectedId = lead.id;
+    filter = "All";
+    Array.prototype.forEach.call(document.querySelectorAll(".fbtn"),function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter")==="All" ? "true" : "false");
+    });
+    this.reset();
+    showToast("Lead added: " + name + " (New, follow-up today).");
+    renderAll();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

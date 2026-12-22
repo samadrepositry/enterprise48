@@ -1,10 +1,674 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WhatsApp AI Agent Demo | Enterprise48</title><meta name="description" content="See how a WhatsApp AI agent answers customers, takes bookings and saves leads for small businesses.">
-<link rel="canonical" href="https://samadrepositry.github.io/enterprise48/whatsapp-agent.html"></head>
-<body style="font-family:sans-serif;max-width:760px;margin:auto;padding:24px;line-height:1.7">
-<p><a href="./">Enterprise48 Home</a></p><h1>WhatsApp AI Agent Demo</h1>
-<p>Customer: "Do you have a slot tomorrow?"<br>Agent: "Yes, 11 AM and 4 PM are open. Which one suits you? Please share your name."</p>
-<p>Customer: "4 PM, Ahmed."<br>Agent: "Booked for 4 PM, Ahmed. You will get a reminder one hour before. Thank you."</p>
-<p>The agent answers from your business information, saves every lead, and hands difficult questions to you.</p>
-<p><a href="https://wa.me/923005236111?text=I%20want%20a%20WhatsApp%20AI%20agent%20demo">Get a demo on WhatsApp</a></p>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>WhatsApp AI Agent Demo | Enterprise48</title>
+<meta name="description" content="Try a sample WhatsApp AI agent for small businesses. It answers customer questions instantly, books appointments, sends reminders and hands over to a human when needed. Sample demo with sample data by Enterprise48.">
+<link rel="canonical" href="https://samadrepositry.github.io/enterprise48/whatsapp-agent.html">
+<meta property="og:title" content="WhatsApp AI Agent Demo | Enterprise48">
+<meta property="og:description" content="Customers message on WhatsApp at all hours. Try the sample agent that answers instantly, books a time and sends a reminder.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://samadrepositry.github.io/enterprise48/whatsapp-agent.html">
+<style>
+  :root{
+    --bg:#04122e;
+    --bg-2:#061a4d;
+    --panel:#0a2560;
+    --panel-2:#0d2f73;
+    --line:rgba(255,255,255,.14);
+    --text:#ffffff;
+    --muted:#c3d2f2;
+    --blue:#0046c8;
+    --blue-bright:#2f7bff;
+    --yellow:#ffd200;
+    --red:#d40000;
+    --wa-green:#25d366;
+    --wa-dark:#075e54;
+    --wa-bubble-out:#dcf8c6;
+    --wa-bubble-in:#ffffff;
+    --wa-chat-bg:#e7dfd3;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(47,123,255,.35), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(255,210,0,.10), transparent 55%),
+      linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 55%,#030d24 100%);
+    color:var(--text);
+    line-height:1.55;
+    overflow-x:hidden;
+    min-height:100dvh;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(4,18,46,.86);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:.01em}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--blue-bright),var(--blue));
+    font-size:15px;font-weight:900;color:#fff;
+    box-shadow:0 8px 20px -8px rgba(47,123,255,.8);
+  }
+  .brand b{color:var(--yellow)}
+  .back-link{
+    text-decoration:none;font-weight:700;font-size:14.5px;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;
+    display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);
+  }
+  .back-link:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 8px;text-align:center}
+  .tag{
+    display:inline-block;background:var(--yellow);color:#111;font-weight:800;font-size:13px;
+    letter-spacing:.05em;padding:7px 15px;border-radius:999px;text-transform:uppercase;
+  }
+  .hero h1{font-size:clamp(30px,5.4vw,50px);line-height:1.12;margin:18px auto 12px;max-width:820px;font-weight:900}
+  .hero h1 .hl{color:var(--yellow)}
+  .hero p{color:var(--muted);font-size:clamp(16px,2.4vw,19px);max-width:720px;margin:0 auto}
+  .hero .sample-note{margin-top:14px;font-size:14px;color:#9db4e2}
+  .hero .sample-note b{color:#fff}
+
+  /* ---------- layout ---------- */
+  .stage{
+    display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);
+    gap:34px;align-items:start;padding:36px 0 10px;
+  }
+  @media (max-width:880px){
+    .stage{grid-template-columns:minmax(0,1fr);gap:28px}
+    .phone-col{margin:0 auto;width:100%;max-width:430px}
+  }
+
+  /* ---------- phone ---------- */
+  .phone{
+    background:#101418;border-radius:42px;padding:11px;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08),0 0 70px -30px rgba(37,211,102,.45);
+  }
+  .screen{
+    background:var(--wa-chat-bg);border-radius:33px;overflow:hidden;
+    display:flex;flex-direction:column;height:min(680px,calc(100dvh - 40px));min-height:520px;
+  }
+  .wa-head{
+    background:var(--wa-dark);color:#fff;display:flex;align-items:center;gap:11px;
+    padding:13px 15px;flex:none;
+  }
+  .wa-avatar{
+    width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--yellow),#ffb300);color:#3a2c00;font-weight:900;font-size:16px;
+  }
+  .wa-head .who{flex:1;min-width:0}
+  .wa-head .who b{display:block;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wa-head .who small{color:#b9e6d2;font-size:12.5px;display:flex;align-items:center;gap:5px}
+  .wa-head .who small::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;flex:none}
+  .wa-head .sample-pill{
+    flex:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 9px;color:#eafff3;
+  }
+  .chat{
+    flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:16px 13px 10px;display:flex;flex-direction:column;gap:8px;
+    background:
+      radial-gradient(rgba(0,0,0,.045) 1px,transparent 1.4px) 0 0/22px 22px,
+      var(--wa-chat-bg);
+  }
+  .day-pill{
+    align-self:center;background:#fdf3c6;color:#5b5340;font-size:11.5px;font-weight:700;
+    padding:4px 12px;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.12);margin-bottom:4px;
+  }
+  .bubble{
+    max-width:84%;padding:9px 12px 7px;border-radius:11px;font-size:15px;line-height:1.45;color:#111;
+    box-shadow:0 1px 1px rgba(0,0,0,.14);word-wrap:break-word;white-space:pre-wrap;
+    animation:pop .18s ease;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .bubble.in{background:var(--wa-bubble-in);align-self:flex-start;border-top-left-radius:2px}
+  .bubble.out{background:var(--wa-bubble-out);align-self:flex-end;border-top-right-radius:2px}
+  .bubble .time{display:block;text-align:right;font-size:10.5px;color:#7a7a7a;margin-top:3px}
+  .bubble .ticks{color:#34b7f1;font-weight:700;letter-spacing:-2px}
+  .bubble.reminder{
+    background:#fff8e1;border:1px solid #f0d98c;align-self:stretch;max-width:100%;
+  }
+  .bubble.reminder .r-title{font-weight:800;color:#7a5b00;display:flex;gap:7px;align-items:center;margin-bottom:3px}
+  .bubble.system{
+    align-self:center;background:rgba(255,255,255,.85);color:#555;font-size:12.5px;
+    padding:6px 12px;border-radius:8px;text-align:center;max-width:92%;
+  }
+  .typing{
+    align-self:flex-start;background:var(--wa-bubble-in);border-radius:11px;border-top-left-radius:2px;
+    padding:13px 15px;display:inline-flex;gap:5px;box-shadow:0 1px 1px rgba(0,0,0,.14);
+  }
+  .typing i{width:7px;height:7px;border-radius:50%;background:#9aa3ab;animation:blink 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}
+  .typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+  .chips{
+    flex:none;display:flex;gap:8px;padding:9px 12px 4px;overflow-x:auto;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;background:transparent;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;white-space:nowrap;cursor:pointer;font-family:inherit;
+    border:1.5px solid var(--wa-dark);color:var(--wa-dark);background:rgba(255,255,255,.92);
+    font-size:14px;font-weight:700;border-radius:999px;padding:9px 15px;min-height:44px;
+  }
+  .chip:hover,.chip:active{background:var(--wa-dark);color:#fff}
+  .composer{
+    flex:none;display:flex;gap:9px;align-items:center;padding:9px 11px calc(11px + env(safe-area-inset-bottom,0px));
+  }
+  .composer input{
+    flex:1;min-width:0;border:none;outline:none;background:#fff;color:#111;
+    border-radius:999px;padding:13px 17px;font-size:15.5px;font-family:inherit;min-height:48px;
+    box-shadow:0 1px 2px rgba(0,0,0,.15);
+  }
+  .send-btn{
+    flex:none;width:48px;height:48px;border:none;border-radius:50%;cursor:pointer;
+    background:#128c7e;color:#fff;display:grid;place-items:center;
+    box-shadow:0 3px 8px rgba(0,0,0,.25);
+  }
+  .send-btn:active{transform:scale(.94)}
+  .send-btn svg{width:21px;height:21px}
+  .phone-note{text-align:center;color:#9db4e2;font-size:13.5px;margin-top:14px;padding:0 8px}
+
+  /* ---------- owner panel ---------- */
+  .owner h2{font-size:clamp(23px,3.4vw,30px);font-weight:900;line-height:1.2;margin-bottom:8px}
+  .owner .sub{color:var(--muted);font-size:16px;margin-bottom:22px;max-width:560px}
+  .card{
+    background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;
+    box-shadow:0 24px 44px -26px rgba(0,0,0,.8);
+  }
+  .card h3{font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--yellow);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .card h3 .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:none;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
+  .summary-rows{display:grid;gap:11px}
+  .srow{display:flex;justify-content:space-between;gap:16px;font-size:15.5px;border-bottom:1px dashed rgba(255,255,255,.12);padding-bottom:10px}
+  .srow:last-child{border-bottom:none;padding-bottom:0}
+  .srow .k{color:var(--muted)}
+  .srow .v{font-weight:700;text-align:right}
+  .srow .v.waiting{color:#8fa8d8;font-weight:600}
+  .steps{list-style:none;display:grid;gap:13px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--muted)}
+  .steps .n{
+    flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:13px;font-weight:800;color:#fff;
+    transition:background .3s,color .3s,border-color .3s;
+  }
+  .steps li.done{color:#fff}
+  .steps li.done .n{background:var(--wa-green);border-color:var(--wa-green);color:#052e1b}
+  .steps b{color:#fff}
+  .owner .fine{font-size:13.5px;color:#8fa8d8;margin-top:4px}
+
+  /* ---------- features strip ---------- */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:26px 0 6px}
+  .feat{
+    background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  }
+  .feat .ic{font-size:24px;margin-bottom:9px}
+  .feat h3{font-size:17px;margin-bottom:5px}
+  .feat p{color:var(--muted);font-size:14.5px}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    margin:38px 0 54px;text-align:center;border-radius:24px;padding:42px 24px;
+    background:
+      radial-gradient(560px 260px at 50% -40%, rgba(255,210,0,.22), transparent 65%),
+      linear-gradient(160deg,var(--panel-2),var(--blue));
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 34px 64px -30px rgba(0,0,0,.85);
+  }
+  .cta h2{font-size:clamp(25px,4vw,36px);font-weight:900;line-height:1.18;max-width:680px;margin:0 auto 10px}
+  .cta p{color:var(--muted);max-width:600px;margin:0 auto 26px;font-size:16.5px}
+  .cta-btns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:16px;
+    border-radius:999px;padding:15px 27px;min-height:54px;
+  }
+  .btn-wa{background:var(--wa-green);color:#052e1b;box-shadow:0 16px 32px -14px rgba(37,211,102,.75)}
+  .btn-wa svg{width:21px;height:21px;flex:none}
+  .btn-mail{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+  .btn:hover{filter:brightness(1.07)}
+
+  footer{border-top:1px solid var(--line);padding:24px 0 34px;text-align:center;color:#8fa8d8;font-size:14px}
+  footer a{color:var(--muted);font-weight:700;text-decoration:none}
+  @media (prefers-reduced-motion:reduce){
+    .bubble{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <a class="brand" href="https://samadrepositry.github.io/enterprise48/">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span>Enterprise<b>48</b></span>
+    </a>
+    <a class="back-link" href="https://samadrepositry.github.io/enterprise48/">&larr; Back to home</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="tag">Try it yourself</span>
+    <h1>Your customers message on WhatsApp. <span class="hl">This agent answers.</span></h1>
+    <p>Chat with the sample agent below like a real customer. Ask about timings, services or prices, then book an appointment and watch the owner panel update.</p>
+    <p class="sample-note"><b>Sample demo — sample data.</b> Scripted simulation for a sample clinic. The real version is trained on your business, your services and your timings.</p>
+  </section>
+
+  <section class="stage">
+
+    <div class="phone-col">
+      <div class="phone">
+        <div class="screen">
+          <div class="wa-head">
+            <span class="wa-avatar">CC</span>
+            <span class="who">
+              <b>CityCare Clinic</b>
+              <small>online — replies instantly</small>
+            </span>
+            <span class="sample-pill">Sample</span>
+          </div>
+
+          <div class="chat" id="chat" aria-live="polite">
+            <span class="day-pill">TODAY</span>
+          </div>
+
+          <div class="chips" id="chips"></div>
+
+          <form class="composer" id="composer">
+            <input id="input" type="text" placeholder="Type a message" autocomplete="off" aria-label="Type a message">
+            <button class="send-btn" type="submit" aria-label="Send message">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+      <p class="phone-note">Tap a question or type your own. Try booking an appointment to see the full flow.</p>
+    </div>
+
+    <div class="owner">
+      <h2>What the business owner sees</h2>
+      <p class="sub">While the customer chats, the owner does nothing. Every booking lands in one clean summary, and the reminder goes out on its own.</p>
+
+      <div class="card">
+        <h3><span class="dot"></span> Owner summary</h3>
+        <div class="summary-rows">
+          <div class="srow"><span class="k">Customer</span><span class="v waiting" id="sumName">Waiting for a booking…</span></div>
+          <div class="srow"><span class="k">Service</span><span class="v waiting" id="sumService">—</span></div>
+          <div class="srow"><span class="k">Appointment</span><span class="v waiting" id="sumTime">—</span></div>
+          <div class="srow"><span class="k">Reminder</span><span class="v waiting" id="sumReminder">—</span></div>
+          <div class="srow"><span class="k">Status</span><span class="v waiting" id="sumStatus">Agent is answering customers</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>What just happened</h3>
+        <ol class="steps" id="steps">
+          <li data-step="answered"><span class="n">1</span><span><b>Answered instantly</b> — no customer left waiting, day or night.</span></li>
+          <li data-step="booked"><span class="n">2</span><span><b>Booked the appointment</b> — service, time and name collected in the chat.</span></li>
+          <li data-step="summary"><span class="n">3</span><span><b>Summary sent to the owner</b> — one clean message, nothing to chase.</span></li>
+          <li data-step="reminder"><span class="n">4</span><span><b>Reminder scheduled</b> — the customer is reminded before the visit, so fewer no-shows.</span></li>
+        </ol>
+        <p class="fine">Book an appointment in the chat and watch these steps light up.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="features">
+    <div class="feat">
+      <div class="ic">⚡</div>
+      <h3>Instant answers, 24/7</h3>
+      <p>Timings, services, location and common questions answered in seconds, even when you are closed or busy.</p>
+    </div>
+    <div class="feat">
+      <div class="ic">📅</div>
+      <h3>Bookings inside WhatsApp</h3>
+      <p>Customers pick a service and a time without leaving the chat. No app to install, no form to fill.</p>
+    </div>
+    <div class="feat">
+      <div class="ic">🔔</div>
+      <h3>Automatic reminders</h3>
+      <p>A friendly reminder before the appointment means fewer forgotten visits and fewer empty slots.</p>
+    </div>
+    <div class="feat">
+      <div class="ic">🙋</div>
+      <h3>Human handover</h3>
+      <p>Anything sensitive or unusual goes straight to you. You stay in control of every rule the agent follows.</p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Want this for your business? Start with a small task.</h2>
+    <p>Tell me about your business and your most common customer questions. We start small, you test it like a customer, and we only launch when you approve every answer.</p>
+    <div class="cta-btns">
+      <a class="btn btn-wa" href="https://wa.me/923005236111?text=Hi!%20I%20tried%20the%20WhatsApp%20AI%20agent%20demo%20and%20I%20want%20one%20for%20my%20business." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <a class="btn btn-mail" href="mailto:contactasrind@gmail.com?subject=WhatsApp%20AI%20agent%20for%20my%20business">contactasrind@gmail.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Enterprise48</b> — websites, apps, AI agents, automation and SEO for small businesses.</p>
+    <p style="margin-top:6px">This page is a sample demo with sample data. <a href="https://samadrepositry.github.io/enterprise48/#live-demos">See all live demos</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var chat = document.getElementById("chat");
+  var chipsBox = document.getElementById("chips");
+  var form = document.getElementById("composer");
+  var input = document.getElementById("input");
+
+  var SERVICES = ["Dental checkup", "Teeth cleaning", "Consultation", "Skin treatment"];
+  var SLOTS = ["Today 4:00 PM", "Today 6:30 PM", "Tomorrow 10:00 AM", "Tomorrow 12:30 PM"];
+  var DEFAULT_CHIPS = ["Book an appointment", "What are your timings?", "What services do you offer?", "How much does it cost?", "Where are you located?", "Talk to a human"];
+
+  var stage = "idle"; // idle | service | time | name
+  var booking = { service: "", time: "", name: "" };
+  var answeredOnce = false;
+
+  function nowTime() {
+    var d = new Date();
+    var h = d.getHours(), m = d.getMinutes();
+    var ap = h >= 12 ? "PM" : "AM";
+    h = h % 12; if (h === 0) h = 12;
+    return h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+  }
+
+  function scrollChat() {
+    requestAnimationFrame(function () { chat.scrollTop = chat.scrollHeight; });
+  }
+
+  function addBubble(text, who, extraClass) {
+    var d = document.createElement("div");
+    d.className = "bubble " + who + (extraClass ? " " + extraClass : "");
+    d.textContent = text;
+    var t = document.createElement("span");
+    t.className = "time";
+    t.textContent = nowTime() + (who === "out" ? " " : "");
+    if (who === "out") {
+      var ticks = document.createElement("span");
+      ticks.className = "ticks";
+      ticks.textContent = "✓✓";
+      t.appendChild(ticks);
+    }
+    d.appendChild(t);
+    chat.appendChild(d);
+    scrollChat();
+    return d;
+  }
+
+  function addSystem(text) {
+    var d = document.createElement("div");
+    d.className = "bubble system";
+    d.textContent = text;
+    chat.appendChild(d);
+    scrollChat();
+  }
+
+  function setChips(list) {
+    chipsBox.innerHTML = "";
+    list.forEach(function (label) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = label;
+      b.addEventListener("click", function () { handleUser(label); });
+      chipsBox.appendChild(b);
+    });
+    chipsBox.scrollLeft = 0;
+  }
+
+  function markStep(name) {
+    var li = document.querySelector('.steps li[data-step="' + name + '"]');
+    if (li) {
+      li.classList.add("done");
+      var n = li.querySelector(".n");
+      if (n) n.textContent = "✓";
+    }
+  }
+
+  function botSay(text, after) {
+    var typing = document.createElement("div");
+    typing.className = "typing";
+    typing.innerHTML = "<i></i><i></i><i></i>";
+    chat.appendChild(typing);
+    scrollChat();
+    setTimeout(function () {
+      typing.remove();
+      addBubble(text, "in");
+      if (!answeredOnce) { answeredOnce = true; markStep("answered"); }
+      if (after) after();
+    }, 750 + Math.min(text.length * 4, 650));
+  }
+
+  function has(t) {
+    for (var i = 1; i < arguments.length; i++) {
+      if (t.indexOf(arguments[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function startBooking() {
+    stage = "service";
+    botSay("Of course! Which service would you like to book?", function () {
+      setChips(SERVICES.concat(["Talk to a human"]));
+    });
+  }
+
+  function pickService(service) {
+    booking.service = service;
+    stage = "time";
+    botSay(service + " — good choice. Here are the next available times. Which one suits you?", function () {
+      setChips(SLOTS.concat(["None of these"]));
+    });
+  }
+
+  function pickTime(time) {
+    booking.time = time;
+    stage = "name";
+    setChips([]);
+    botSay(time + " it is. May I have your name for the booking?");
+    input.focus();
+  }
+
+  function finishBooking(name) {
+    booking.name = name;
+    stage = "idle";
+    var ref = "CC-" + Math.floor(1000 + Math.random() * 9000);
+    botSay("Thank you, " + name + "! Your " + booking.service.toLowerCase() + " is booked for " + booking.time + ". Booking reference: " + ref + ". We will send you a reminder before your visit. Anything else I can help with?", function () {
+      // Reminder preview, shown the way the customer will receive it
+      setTimeout(function () {
+        var r = document.createElement("div");
+        r.className = "bubble in reminder";
+        var title = document.createElement("div");
+        title.className = "r-title";
+        title.textContent = "🔔 Reminder preview";
+        var body = document.createElement("div");
+        body.textContent = "Hi " + booking.name + ", this is CityCare Clinic reminding you about your " + booking.service.toLowerCase() + " (" + booking.time + "). Reply here if you need to reschedule.";
+        r.appendChild(title);
+        r.appendChild(body);
+        chat.appendChild(r);
+        scrollChat();
+        setChips(DEFAULT_CHIPS);
+      }, 650);
+    });
+
+    // Owner panel update
+    var map = [
+      ["sumName", booking.name],
+      ["sumService", booking.service],
+      ["sumTime", booking.time],
+      ["sumReminder", "Scheduled — before the visit"],
+      ["sumStatus", "Booked ✓ (" + ref + ")"]
+    ];
+    map.forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      el.textContent = pair[1];
+      el.classList.remove("waiting");
+    });
+    markStep("booked");
+    setTimeout(function () { markStep("summary"); }, 450);
+    setTimeout(function () { markStep("reminder"); }, 900);
+  }
+
+  function reply(raw) {
+    var t = " " + raw.toLowerCase().trim() + " ";
+
+    // Booking flow stages first
+    if (stage === "service") {
+      for (var i = 0; i < SERVICES.length; i++) {
+        if (t.indexOf(SERVICES[i].toLowerCase().split(" ")[0]) !== -1 ||
+            t.indexOf(SERVICES[i].toLowerCase()) !== -1) {
+          pickService(SERVICES[i]);
+          return;
+        }
+      }
+      if (has(t, "human", "person", "call me")) { handover(); return; }
+      botSay("No problem — just tap one of the services below, or type its name.", function () {
+        setChips(SERVICES.concat(["Talk to a human"]));
+      });
+      return;
+    }
+
+    if (stage === "time") {
+      for (var j = 0; j < SLOTS.length; j++) {
+        if (raw.trim().toLowerCase() === SLOTS[j].toLowerCase()) { pickTime(SLOTS[j]); return; }
+      }
+      if (has(t, "none", "other", "different", "later", "tomorrow evening")) {
+        stage = "idle";
+        botSay("No problem at all. Tell me a day and time that works for you and I will pass it to the team to confirm. Or tap a time below if one of them works after all.", function () {
+          setChips(SLOTS.concat(["Talk to a human"]));
+          stage = "time";
+        });
+        return;
+      }
+      botSay("Please tap one of the available times below so I can lock it in for you.", function () {
+        setChips(SLOTS.concat(["None of these"]));
+      });
+      return;
+    }
+
+    if (stage === "name") {
+      var name = raw.trim().replace(/\s+/g, " ");
+      if (name.length < 2) {
+        botSay("Sorry, I did not catch that. What name should I put on the booking?");
+        return;
+      }
+      // Capitalise first letter of each word
+      name = name.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      finishBooking(name);
+      return;
+    }
+
+    // General intents
+    if (has(t, "book", "appointment", "reserve", "schedule", "slot")) { startBooking(); return; }
+    if (has(t, "human", "person", "real person", "talk to someone", "call me", "agent please")) { handover(); return; }
+    if (has(t, "timing", "hours", "open", "close", "when are you", "working")) {
+      botSay("We are open Monday to Saturday, 9:00 AM to 8:00 PM. On Sunday we are closed. Would you like to book a time?", function () {
+        setChips(["Book an appointment", "What services do you offer?", "Talk to a human"]);
+      });
+      return;
+    }
+    if (has(t, "service", "offer", "treatment", "what do you do", "menu")) {
+      botSay("We offer dental checkups, teeth cleaning, consultations and skin treatments. Tap below to book one, or ask me anything about them.", function () {
+        setChips(["Book an appointment", "How much does it cost?", "What are your timings?"]);
+      });
+      return;
+    }
+    if (has(t, "price", "cost", "charge", "fee", "how much", "rate", "expensive")) {
+      botSay("Prices depend on the service and what you need, so I do not want to quote you a wrong number here. I can send you our full price list right in this chat — shall I send it?", function () {
+        setChips(["Yes, send the price list", "Book an appointment", "Talk to a human"]);
+      });
+      return;
+    }
+    if (has(t, "send the price list", "yes send", "price list")) {
+      botSay("Done — in the real version, the clinic's price list would arrive here as a message or PDF. In this sample demo we do not show invented prices. Would you like to book a visit instead?", function () {
+        setChips(["Book an appointment", "What are your timings?", "Talk to a human"]);
+      });
+      return;
+    }
+    if (has(t, "location", "address", "where", "directions", "map", "near")) {
+      botSay("We are on Main Street, two minutes from the central bus stop, with parking right outside. In the real version I would drop you a map pin here. Anything else?", function () {
+        setChips(["Book an appointment", "What are your timings?", "Talk to a human"]);
+      });
+      return;
+    }
+    if (has(t, "thank", "great", "perfect", "awesome", "nice")) {
+      botSay("You are very welcome! If you need anything else, just message here — I reply instantly, day or night.", function () {
+        setChips(DEFAULT_CHIPS);
+      });
+      return;
+    }
+    if (has(t, "hi", "hello", "hey", "salam", "good morning", "good evening")) {
+      botSay("Hello! Welcome to CityCare Clinic. I can help with timings, services, prices and bookings. What would you like to do?", function () {
+        setChips(DEFAULT_CHIPS);
+      });
+      return;
+    }
+    botSay("I can help with our timings, services, price list and bookings. For anything more detailed, I can pass you to a member of the team. What would you like?", function () {
+      setChips(DEFAULT_CHIPS);
+    });
+  }
+
+  function handover() {
+    stage = "idle";
+    botSay("Of course. I have passed this chat to our team with a summary of our conversation, and a real person will reply here shortly during opening hours (Mon–Sat, 9 AM–8 PM). Is there anything else I can note for them?", function () {
+      addSystem("Chat handed over to a human — summary sent to the owner");
+      setChips(["Book an appointment", "What are your timings?", "What services do you offer?"]);
+    });
+    var status = document.getElementById("sumStatus");
+    status.textContent = "Handed over to a human";
+    status.classList.remove("waiting");
+  }
+
+  function handleUser(text) {
+    var v = (text || "").trim();
+    if (!v) return;
+    addBubble(v, "out");
+    reply(v);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = input.value;
+    input.value = "";
+    handleUser(v);
+  });
+
+  // Greeting
+  setChips([]);
+  setTimeout(function () {
+    botSay("Hello! Welcome to CityCare Clinic. I am the clinic's WhatsApp assistant. Ask me about timings, services or prices — or tap below to book an appointment.", function () {
+      setChips(DEFAULT_CHIPS);
+    });
+  }, 450);
+})();
+</script>
+</body>
+</html>
