@@ -273,7 +273,7 @@
       .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
       .skill-card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--panel); transition: transform .25s ease, border-color .25s ease; }
       .skill-card:hover { transform: translateY(-5px); border-color: var(--line-strong); }
-      .skill-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+      .skill-card img { width: 100%; height: auto; max-width: 100%; object-fit: contain; display: block; background: #07122e; }
       .skill-card-body { padding: 16px 18px 18px; }
       .skill-card h3 { font-size: 18px; font-weight: 800; }
       .skill-card p { color: var(--muted); font-size: 14.5px; margin-top: 7px; }
@@ -283,7 +283,8 @@
         background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
         padding: 32px 28px; overflow: hidden; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       }
-      .svc-card .svc-img { width: calc(100% + 56px); margin: -32px -28px 22px; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+      .svc-card .svc-img { width: calc(100% + 56px); max-width: none; height: auto; margin: -32px -28px 22px; object-fit: contain; display: block; background: #07122e; }
+      @media (max-width: 700px) { .svc-card .svc-img { width: calc(100% + 44px); margin: -26px -22px 20px; } }
       .svc-card:hover { transform: translateY(-5px); border-color: var(--line-strong); background: var(--panel-2); }
       .svc-card .ic-wrap {
         width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center;
