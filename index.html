@@ -268,6 +268,16 @@
       .exp-card p { color: var(--muted); font-size: 14.5px; margin-top: 9px; }
 
       .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+      .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .skill-card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--panel); transition: transform .25s ease, border-color .25s ease; }
+      .skill-card:hover { transform: translateY(-5px); border-color: var(--line-strong); }
+      .skill-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+      .skill-card-body { padding: 16px 18px 18px; }
+      .skill-card h3 { font-size: 18px; font-weight: 800; }
+      .skill-card p { color: var(--muted); font-size: 14.5px; margin-top: 7px; }
+      @media (max-width: 900px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
       .svc-card {
         background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
         padding: 32px 28px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
@@ -1085,6 +1095,32 @@
               <p>Tailor-made digital products designed around your business requirements — dashboards, internal tools and platforms built exactly the way you work.</p>
               <div class="svc-tags"><span>Dashboards</span><span>Internal Tools</span><span>SaaS</span></div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALL SKILLS -->
+      <section id="all-skills">
+        <div class="wrap">
+          <div class="sec-head center reveal">
+            <span class="eyebrow">All Skills</span>
+            <h2>Every Skill, <span class="hl">One Place.</span></h2>
+            <p>All the services Enterprise48 offers small businesses — pick one, or combine them into one system that works together.</p>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-card reveal"><img src="assets/skills/ai-chatbot.svg" alt="AI Chatbot service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>AI Chatbot</h3><p>Answers website and WhatsApp questions 24/7 and captures leads.</p></div></article>
+            <article class="skill-card reveal"><img src="assets/skills/n8n-automation.svg" alt="n8n Automation service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>n8n Automation</h3><p>Connects your apps so routine work runs on autopilot.</p></div></article>
+            <article class="skill-card reveal"><img src="assets/skills/ai-voice-agent.svg" alt="AI Voice Agent service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>AI Voice Agent</h3><p>Answers calls, takes details and books appointments.</p></div></article>
+            <article class="skill-card reveal"><img src="assets/skills/website-development.svg" alt="Website Development service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>Website Development</h3><p>A fast business website that turns visitors into customers.</p></div></article>
+            <article class="skill-card reveal"><img src="assets/skills/seo-audit.svg" alt="SEO Audit service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>SEO Audit</h3><p>Finds what holds your site back on Google, with a clear fix plan.</p></div></article>
+            <article class="skill-card reveal"><img src="assets/skills/mobile-app.svg" alt="Mobile App Development service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>Mobile App Development</h3><p>Your business in your customer’s pocket: book, manage, go.</p></div></article>
+            <article class="skill-card reveal"><img src="assets/skills/google-sheets.svg" alt="Google Sheets Automation service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>Google Sheets Automation</h3><p>Automatic reports and dashboards from your spreadsheets.</p></div></article>
+            <article class="skill-card reveal"><img src="assets/skills/social-media.svg" alt="AI Social Media Content service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>AI Social Media Content</h3><p>30 days of posts planned and designed for your business.</p></div></article>
+            <article class="skill-card reveal"><img src="assets/skills/ai-prompts.svg" alt="AI Prompts service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>AI Prompts</h3><p>Ready-to-use prompts that get better results from AI tools.</p></div></article>
+            <article class="skill-card reveal"><img src="assets/skills/tiktok-shop.svg" alt="TikTok Shop service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>TikTok Shop</h3><p>Product videos and shop setup that sell while people scroll.</p></div></article>
+            <article class="skill-card reveal"><img src="assets/skills/graphic-design.svg" alt="Graphic Design service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>Graphic Design</h3><p>Posters, banners and social designs that stop the scroll.</p></div></article>
+            <article class="skill-card reveal"><img src="assets/skills/video-editing.svg" alt="Video Editing service poster by Enterprise48" loading="lazy" width="900" height="675" /><div class="skill-card-body"><h3>Video Editing</h3><p>Clean cuts, captions and smooth transitions for reels.</p></div></article>
+            <article class="skill-card reveal"><div class="skill-card-body"><h3>Urdu &amp; Hindi Voice-Over</h3><p>Clear, natural voice-over for ads, documentaries and phone systems.</p></div></article>
           </div>
         </div>
       </section>
